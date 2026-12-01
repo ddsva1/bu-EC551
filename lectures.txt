@@ -582,3 +582,117 @@ rewrite f, g:
 find intersections between same-expression kernels also(?)
 for cubes in intersection, which co-kernels are associated with literals in the non trivial intersections? (see prev line)
 F=(B+C)(AD+A~EF)+CE+DE
+
+=======================================================================================
+lecture ? 2026-11-17
+
+PODEM:
+1. Objectives
+2. Decisions
+3. Implications
+4. Use Backtracing
+
+Initial Objective: activate fault (g6=0) if g6 is stuck at 1.
+> Backtrace Objective: (two choices. G=0 or G3=0. G=0 faster)
+> Decision: G=0
+> Implications: (G6=0, G3 doesn't matter). (~D at G6; D frontier)
+
+(want to move Dbar (~D) forward)
+Objective:G7=1.
+> Backtrace Objective: (two choices, I=0 or G4 = 0)
+> Decision: I=0
+> Implications: G10 = 0, G7 = 1, G12 = 0, G14 = 0. (~D at G9, D Frontier)
+
+G11 = D because input for not gate is Dbar.
+
+Logic verification != Manufacturing verification.
+Can test faster in hardware, and less permanently in software
+Sometimes manufacturing failures
+Sometimes electrical failures
+
+
+=======================================================================================
+lecture ? 2026-11-19
+
+Physical design:
+Spec--> Design --> Pre-Silicon --> Tech Dependent --> [PHYSICAL DESIGN] --> Post-Silicon
+
+aka Place And Route (p&r)
+Also includes compaction, ie DRC.
+Metal wires can cross on different layers but do be careful!
+
+switchbox router.
+grid with obstacles.
+
+When partitioning, can have unbalanced splits (cutting odd number of wires) but we are learning balanced ones.
+Kernighan-Lin.
+D-value: for note N, D of n = External connections - Internal Connections.
+
+Gain G = Dz + Dx -2Connection zx
+
+Gain Table (elements currently on one side on one axis, other elements on other axis)
+    F G H I J
+A
+B
+C
+D
+E
+
+If all negative values, stop.
+if some positive values or 0, look at effects of making a swap mentioned.
+Make new diagram, calculate new D values, calculate new gain - not including the swapped ones in the 
+
+=======================================================================================
+lecture ? 2026-11-19 - Presentation Notes - Send to francis as he is sick
+
+Real-Time FPGA Audio Spectrum Analyzer
+Sam Fritz Ayla
+spectrum analyser that runs in real time.
+ideally see frequency as soon as sound hits audio.
+listen>convert>analyse>display
+convert uses CIC + FIR filter
+
+Verilog code explained: AXI handshake.
+
+Prof's notes: Walk him through the blocks of the project, and visualise data gets passed from block to block.
+Make Visual Diagram with coloured portion to show what we are talking about when
+
+~~~~~~~~~~~~~
+
+FPGA Real-Time Vital Signs Monitor
+Ian Aoke(Austin) Sirena Riasat Benine
+
+Sense(heartrate monitor)>Process(FPGA)>Transmit(UART)>Interpret(python)
+
+cool error checking functionality, preventing sharing of bad data.
+incredibly cool to be able to see live FPGA demo
+
+
+Prof's notes: Don't use the same slides template as everyone else or it looks like you didn't make them.
+Again, make visual diagram
+Add a slide for densmore to explain the 'basic' questions
+Be sure to spend time on videos - target to high school student
+
+~~~~~~~~~~~~~
+
+HFT (High Frequency Trading system)
+Vincent Kit Yixuan Avyukta
+
+Low latency low jitter execute automated trades in nanoseconds (not achieved with implemented industry modules listed)
+System too slow to be functional but works theoretically
+not implementing the acting on data.
+All calculations done on board, computer just releases data.
+outputs orders, simulated results, urgent warnings.
+
+source of data from actual markets
+
+Rough Bergomi: Monte Carlo.
+
+Block diagram added, not used to show what parts of presentation relate to what
+Great table for results
+
+Prof's notes: A bit confusing bc slides order not in the order of grading sheet. Preferably no notes when presenting
+Give info in high level to low level order, make diagrams with varying levels of detail.
+
+~~~~~~~~~~~~~
+
