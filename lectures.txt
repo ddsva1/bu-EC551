@@ -657,7 +657,7 @@ Verilog code explained: AXI handshake.
 Prof's notes: Walk him through the blocks of the project, and visualise data gets passed from block to block.
 Make Visual Diagram with coloured portion to show what we are talking about when
 
-~~~~~~~~~~~~~
+--------------------
 
 FPGA Real-Time Vital Signs Monitor
 Ian Aoke(Austin) Sirena Riasat Benine
@@ -673,7 +673,7 @@ Again, make visual diagram
 Add a slide for densmore to explain the 'basic' questions
 Be sure to spend time on videos - target to high school student
 
-~~~~~~~~~~~~~
+--------------------
 
 HFT (High Frequency Trading system)
 Vincent Kit Yixuan Avyukta
@@ -694,5 +694,5 @@ Great table for results
 Prof's notes: A bit confusing bc slides order not in the order of grading sheet. Preferably no notes when presenting
 Give info in high level to low level order, make diagrams with varying levels of detail.
 
-~~~~~~~~~~~~~
+--------------------
 
